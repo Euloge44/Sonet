@@ -1,0 +1,51 @@
+[
+  {
+    "model": "adminpanel.customuser",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$720000$demo$wNktM2fKd6Z0x8Whz8Ko1WgVd3bNClwCkI9nGZC2rAY=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "client1",
+      "first_name": "",
+      "last_name": "",
+      "email": "client1@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-01-01T00:00:00Z",
+      "role": "client",
+      "photo_profil": "",
+      "coordonnees": ""
+    }
+  },
+  {
+    "model": "adminpanel.customuser",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$720000$demo$wNktM2fKd6Z0x8Whz8Ko1WgVd3bNClwCkI9nGZC2rAY=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "resto1",
+      "email": "resto1@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-01-01T00:00:00Z",
+      "role": "restaurant"
+    }
+  },
+  {
+    "model": "adminpanel.customuser",
+    "pk": 4,
+    "fields": {
+      "password": "pbkdf2_sha256$720000$demo$wNktM2fKd6Z0x8Whz8Ko1WgVd3bNClwCkI9nGZC2rAY=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "livreur1",
+      "email": "livreur1@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2024-01-01T00:00:00Z",
+      "role": "livreur"
+    }
+  }
+]
