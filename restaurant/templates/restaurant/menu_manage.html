@@ -1,0 +1,12 @@
+{% extends 'administration/base.html' %}
+{% block title %}Gestion du menu{% endblock %}
+{% block content %}
+<h2 class="mb-3">Mes plats</h2>
+<a href="#" class="btn btn-primary mb-3">Ajouter un plat</a>
+<table class="table table-striped">
+  <thead><tr><th>Nom</th><th>Prix</th><th>Actions</th></tr></thead>
+  <tbody>
+    <tr><td>Pizza</td><td>12.00€</td><td><a href="#" class="btn btn-sm btn-outline-secondary">Modifier</a></td></tr>
+  </tbody>
+</table>
+{% endblock %}
