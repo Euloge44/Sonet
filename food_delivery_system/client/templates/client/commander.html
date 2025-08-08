@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Commander - {{ plat.nom }}{% endblock %}
+{% block content %}
+<h3>Commander: {{ plat.nom }}</h3>
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Quantité</label>
+    <input type="number" min="1" name="quantite" value="1" class="form-control"/>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Personnalisation</label>
+    <textarea name="personnalisation" class="form-control" rows="3"></textarea>
+  </div>
+  <button class="btn btn-success">Valider</button>
+</form>
+{% endblock %}

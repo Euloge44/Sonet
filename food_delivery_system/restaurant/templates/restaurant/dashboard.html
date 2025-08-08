@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Restaurant - Dashboard{% endblock %}
+{% block content %}
+<h3>Dashboard Restaurant</h3>
+<a class="btn btn-primary mb-3" href="{% url 'restaurant:profil' %}">Mon profil</a>
+<a class="btn btn-outline-primary mb-3" href="{% url 'restaurant:plats' %}">Mes plats</a>
+<h5>Commandes récentes</h5>
+<table class="table table-striped">
+  <thead><tr><th>#</th><th>Client</th><th>Plat</th><th>Qté</th><th>Statut</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for c in commandes %}
+    <tr>
+      <td>{{ c.id }}</td>
+      <td>{{ c.client.user.username }}</td>
+      <td>{{ c.plat.nom }}</td>
+      <td>{{ c.quantite }}</td>
+      <td>{{ c.get_statut_display }}</td>
+      <td>
+        <div class="btn-group btn-group-sm">
+          <a class="btn btn-outline-secondary" href="{% url 'restaurant:commande_statut' c.id 'en_preparation' %}">Préparer</a>
+          <a class="btn btn-outline-secondary" href="{% url 'restaurant:commande_statut' c.id 'prete' %}">Prête</a>
+        </div>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6">Aucune commande.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

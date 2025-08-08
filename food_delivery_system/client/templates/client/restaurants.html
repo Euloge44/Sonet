@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Restaurants{% endblock %}
+{% block content %}
+<h3>Restaurants</h3>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+{% for r in restaurants %}
+  <div class="col">
+    <div class="card h-100">
+      {% if r.banniere %}<img src="{{ r.banniere.url }}" class="card-img-top" alt="">{% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ r.nom_restaurant }}</h5>
+        <p class="card-text">{{ r.description|truncatechars:120 }}</p>
+        <a class="btn btn-outline-primary" href="{% url 'client:menu' r.id %}">Voir le menu</a>
+      </div>
+    </div>
+  </div>
+{% empty %}
+<p>Aucun restaurant.</p>
+{% endfor %}
+</div>
+{% endblock %}

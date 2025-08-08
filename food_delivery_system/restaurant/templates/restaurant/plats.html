@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Mes plats{% endblock %}
+{% block content %}
+<h3>Mes plats</h3>
+<a class="btn btn-primary mb-3" href="{% url 'restaurant:plat_new' %}">Nouveau plat</a>
+<table class="table table-striped">
+  <thead><tr><th>Image</th><th>Nom</th><th>Prix</th><th>Disponible</th><th></th></tr></thead>
+  <tbody>
+  {% for p in plats %}
+    <tr>
+      <td>{% if p.image %}<img src="{{ p.image.url }}" width="60"/>{% endif %}</td>
+      <td>{{ p.nom }}</td>
+      <td>{{ p.prix }} €</td>
+      <td>{{ p.disponible|yesno:"Oui,Non" }}</td>
+      <td>
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'restaurant:plat_edit' p.id %}">Modifier</a>
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'restaurant:plat_delete' p.id %}">Supprimer</a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5">Aucun plat.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

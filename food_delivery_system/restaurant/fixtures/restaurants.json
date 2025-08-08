@@ -1,0 +1,37 @@
+[
+  {
+    "model": "restaurant.restaurantprofile",
+    "pk": 1,
+    "fields": {
+      "user": 3,
+      "nom_restaurant": "Le Délice",
+      "banniere": "",
+      "adresse": "123 Rue de Paris",
+      "description": "Cuisine traditionnelle et moderne"
+    }
+  },
+  {
+    "model": "restaurant.plat",
+    "pk": 1,
+    "fields": {
+      "restaurant": 1,
+      "nom": "Burger Maison",
+      "description": "Burger boeuf avec fromage",
+      "prix": "8.50",
+      "image": "",
+      "disponible": true
+    }
+  },
+  {
+    "model": "restaurant.plat",
+    "pk": 2,
+    "fields": {
+      "restaurant": 1,
+      "nom": "Salade César",
+      "description": "Poulet, parmesan, croûtons",
+      "prix": "6.00",
+      "image": "",
+      "disponible": true
+    }
+  }
+]
